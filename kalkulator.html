@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kalkulator Ekspirasi</title>
+
+  <link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#2ecc71">
+
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<script>
+  if ("serviceWorker" in navigator) {
+    navigator.serviceWorker.register("service-worker.js")
+      .then(() => console.log("Service Worker berhasil didaftarkan"))
+      .catch(err => console.log("Service Worker gagal:", err));
+  }
+</script>
+
+<body>
+
+<nav class="navbar navbar-expand-lg navbar-dark shadow">
+  <div class="container">
+    <a class="navbar-brand" href="index.html">EkpirasiApp</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navMenu">
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+        <li class="nav-item"><a class="nav-link active" href="kalkulator.html">Kalkulator</a></li>
+        <li class="nav-item"><a class="nav-link" href="tentang.html">Tentang</a></li>
+        <li class="nav-item"><a class="nav-link" href="bantuan.html">Bantuan</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<div class="container mt-5">
+
+  <div class="card card-custom p-4">
+    <h2 class="mb-4">Form Kalkulator Remisi</h2>
+
+    <div class="row g-3">
+      <div class="col-md-6">
+        <label class="form-label fw-bold">Jenis Remisi</label>
+        <select class="form-select" id="jenisRemisi">
+          <option value="umum">Remisi Umum</option>
+          <option value="khusus">Remisi Khusus</option>
+          <option value="keduanya">Remisi Umum + Khusus</option>
+        </select>
+      </div>
+
+      <div class="col-md-6">
+        <label class="form-label fw-bold">Jenis Perkara</label>
+        <select class="form-select" id="jenisPerkara">
+          <option value="umum">Umum</option>
+          <option value="tipikor">Tipikor</option>
+          <option value="narkotika">Narkotika</option>
+          <option value="terorisme">Terorisme</option>
+        </select>
+      </div>
+
+      <div class="col-md-6">
+        <label class="form-label fw-bold">Tanggal Mulai Menjalani Pidana</label>
+        <input type="date" class="form-control" id="tglMulai">
+      </div>
+
+      <div class="col-md-6">
+        <label class="form-label fw-bold">Tanggal Putusan Inkracht</label>
+        <input type="date" class="form-control" id="tglInkracht">
+      </div>
+
+      <div class="col-md-3">
+        <label class="form-label fw-bold">Hukuman (Tahun)</label>
+        <input type="number" class="form-control" id="tahunHukuman" min="0" value="0">
+      </div>
+
+      <div class="col-md-3">
+        <label class="form-label fw-bold">Hukuman (Bulan)</label>
+        <input type="number" class="form-control" id="bulanHukuman" min="0" max="11" value="0">
+      </div>
+
+      <div class="col-md-6">
+        <label class="form-label fw-bold">Berkelakuan Baik?</label>
+        <select class="form-select" id="kelakuanBaik">
+          <option value="ya">Ya</option>
+          <option value="tidak">Tidak</option>
+        </select>
+      </div>
+    </div>
+
+    <button class="btn btn-success btn-bubble mt-4 w-100" onclick="hitungRemisi()">
+      Hitung Remisi Sekarang
+    </button>
+  </div>
+
+  <div class="card card-custom p-4 mt-4" id="hasilBox" style="display:none;">
+    <h3 class="mb-3">Hasil Perhitungan</h3>
+
+    <div class="result-box">
+      <table class="table table-borderless mb-0">
+        <tr>
+          <td><b>Total Remisi</b></td>
+          <td id="totalRemisi"></td>
+        </tr>
+        <tr>
+          <td><b>Tanggal Bebas Murni</b></td>
+          <td id="bebasMurni"></td>
+        </tr>
+        <tr>
+          <td><b>Estimasi PB (2/3 masa pidana)</b></td>
+          <td id="tanggalPB"></td>
+        </tr>
+        <tr>
+          <td><b>Estimasi CB (1/2 masa pidana)</b></td>
+          <td id="tanggalCB"></td>
+        </tr>
+      </table>
+    </div>
+
+    <div class="warning-box" id="warningBox" style="display:none;"></div>
+  </div>
+
+</div>
+
+<div class="footer">
+  © 2026 RemisiApp - Kalkulator Remisi Narapidana
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="assets/js/kalkulator.js"></script>
+</body>
+</html>
